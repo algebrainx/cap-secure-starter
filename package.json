@@ -23,7 +23,7 @@
     "helmet": "^8"
   },
   "devDependencies": {
-    "@cap-js/sqlite": "^2",
+    "@cap-js/sqlite": "^3",
     "@sap/cds-dk": "^9.9.8"
   },
   "cds": {
