@@ -1,0 +1,20 @@
+{
+  "authenticationMethod": "route",
+  "sessionTimeout": 30,
+  "routes": [
+    {
+      "source": "^/requisitions/(.*)$",
+      "target": "/requisitions/$1",
+      "destination": "srv-api",
+      "authenticationType": "xsuaa",
+      "csrfProtection": true,
+      "scope": {
+        "GET": ["$XSAPPNAME.Requester", "$XSAPPNAME.Approver", "$XSAPPNAME.Admin"],
+        "POST": ["$XSAPPNAME.Requester", "$XSAPPNAME.Approver", "$XSAPPNAME.Admin"],
+        "PATCH": ["$XSAPPNAME.Requester", "$XSAPPNAME.Admin"],
+        "DELETE": ["$XSAPPNAME.Requester", "$XSAPPNAME.Admin"],
+        "default": ["$XSAPPNAME.Admin"]
+      }
+    }
+  ]
+}

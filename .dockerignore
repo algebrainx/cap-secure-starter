@@ -1,0 +1,13 @@
+node_modules
+gen
+.git
+.github
+*.db
+*.sqlite
+default-env.json
+.env
+test
+docs
+*.md
+Dockerfile
+.dockerignore
