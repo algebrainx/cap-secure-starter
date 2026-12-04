@@ -12,7 +12,7 @@
     "watch": "cds watch",
     "deploy:sqlite": "cds deploy --to sqlite:db.sqlite",
     "build": "cds build --production",
-    "test": "node --test --test-concurrency=1 test/"
+    "test": "node --test --test-concurrency=1"
   },
   "dependencies": {
     "@cap-js/hana": "^2.8.3",
