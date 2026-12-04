@@ -1,0 +1,43 @@
+{
+  "xsappname": "cap-secure-starter",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of cap-secure-starter (no secrets in this file)",
+  "scopes": [
+    { "name": "$XSAPPNAME.Requester", "description": "Create and read own purchase requisitions" },
+    { "name": "$XSAPPNAME.Approver", "description": "Read department requisitions, approve or reject" },
+    { "name": "$XSAPPNAME.Admin", "description": "Full access incl. delete" }
+  ],
+  "attributes": [
+    { "name": "department", "description": "Department of the user", "valueType": "string" }
+  ],
+  "role-templates": [
+    {
+      "name": "Requester",
+      "description": "Requester",
+      "scope-references": ["$XSAPPNAME.Requester"],
+      "attribute-references": [{ "name": "department" }]
+    },
+    {
+      "name": "Approver",
+      "description": "Approver",
+      "scope-references": ["$XSAPPNAME.Approver"],
+      "attribute-references": [{ "name": "department" }]
+    },
+    {
+      "name": "Admin",
+      "description": "Administrator",
+      "scope-references": ["$XSAPPNAME.Admin"],
+      "attribute-references": [{ "name": "department" }]
+    }
+  ],
+  "role-collections": [
+    { "name": "PR_Requester", "description": "Purchase requisition requesters", "role-template-references": ["$XSAPPNAME.Requester"] },
+    { "name": "PR_Approver", "description": "Purchase requisition approvers", "role-template-references": ["$XSAPPNAME.Approver"] },
+    { "name": "PR_Admin", "description": "Purchase requisition administrators", "role-template-references": ["$XSAPPNAME.Admin"] }
+  ],
+  "oauth2-configuration": {
+    "token-validity": 900,
+    "refresh-token-validity": 3600,
+    "credential-types": ["binding-secret", "x509"]
+  }
+}

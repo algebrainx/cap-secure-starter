@@ -1,0 +1,8 @@
+{
+  "name": "cap-secure-starter-approuter",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "start": "node node_modules/@sap/approuter/approuter.js" },
+  "dependencies": { "@sap/approuter": "^23" }
+}

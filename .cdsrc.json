@@ -1,0 +1,17 @@
+{
+  "[development]": {
+    "requires": {
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "alice": { "password": "alice", "roles": ["Requester"], "attr": { "department": "SALES" } },
+          "bob": { "password": "bob", "roles": ["Requester"], "attr": { "department": "SALES" } },
+          "carol": { "password": "carol", "roles": ["Approver"], "attr": { "department": "SALES" } },
+          "dave": { "password": "dave", "roles": ["Approver"], "attr": { "department": "IT" } },
+          "frank": { "password": "frank", "roles": ["Requester", "Approver"], "attr": { "department": "SALES" } },
+          "erin": { "password": "erin", "roles": ["Admin"], "attr": { "department": "SALES" } }
+        }
+      }
+    }
+  }
+}

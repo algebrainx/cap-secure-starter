@@ -1,0 +1,54 @@
+{
+  "name": "cap-secure-starter",
+  "version": "0.1.0",
+  "description": "Hardened starter template for the SAP Cloud Application Programming Model (CAP, Node.js)",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch",
+    "deploy:sqlite": "cds deploy --to sqlite:db.sqlite",
+    "build": "cds build --production",
+    "test": "node --test --test-concurrency=1 test/"
+  },
+  "dependencies": {
+    "@cap-js/hana": "^2.8.3",
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4.16.0",
+    "cors": "^2.8.5",
+    "express": "^4",
+    "helmet": "^8"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9.9.8"
+  },
+  "cds": {
+    "requires": {
+      "[production]": {
+        "auth": "xsuaa",
+        "db": "hana"
+      }
+    },
+    "log": {
+      "service": false,
+      "user": false,
+      "mask_headers": [
+        "/^(?!(host|user-agent|accept|x-correlation-id|x-request-id)$)/i"
+      ]
+    },
+    "server": {
+      "cors": false
+    },
+    "[production]": {
+      "log": {
+        "levels": {
+          "odata": "warn"
+        }
+      }
+    }
+  }
+}
