@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # ---- build stage: compile CDS models for production (HANA/XSUAA profile) ----
-FROM node:20-slim AS build
+FROM node:25-slim AS build
 WORKDIR /build
 COPY package.json package-lock.json .cdsrc.json ./
 # build stage needs no native addons (HANA profile), so skip install scripts
@@ -10,7 +10,7 @@ COPY srv ./srv
 RUN npx cds build --production
 
 # ---- runtime stage: only production dependencies, non-root ----
-FROM node:20-slim
+FROM node:25-slim
 LABEL org.opencontainers.image.source="https://github.com/algebrainx/cap-secure-starter" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.description="Hardened SAP CAP starter (unofficial community template)"
