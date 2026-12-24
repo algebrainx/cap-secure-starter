@@ -20,7 +20,7 @@
     "@sap/xssec": "^4.16.0",
     "cors": "^2.8.5",
     "express": "^4",
-    "helmet": "^8"
+    "helmet": "^9"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2",
