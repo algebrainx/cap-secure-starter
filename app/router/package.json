@@ -4,5 +4,5 @@
   "private": true,
   "license": "MIT",
   "scripts": { "start": "node node_modules/@sap/approuter/approuter.js" },
-  "dependencies": { "@sap/approuter": "^23" }
+  "dependencies": { "@sap/approuter": "^24" }
 }
